@@ -119,7 +119,7 @@ resource "aws_nat_gateway" "this" {
   count = var.single_nat_gateway ? 1 : length(var.availability_zones)
 
   allocation_id = aws_eip.nat[count.index].id
-  subnet_id     = aws_subnet.public[
+  subnet_id = aws_subnet.public[
     var.availability_zones[count.index]
   ].id
 
@@ -136,30 +136,24 @@ resource "aws_nat_gateway" "this" {
 # 8. Private Route Tables
 # --------------------------------------------------
 
-resource "aws_route_table" "private" {
-  for_each = local.availability_zones
 
+resource "aws_route_table" "private" {
   vpc_id = aws_vpc.this.id
 
   tags = merge(local.common_tags, {
-    Name = "${var.project_name}-${var.environment}-private-rt-${each.key}"
+    Name = "${var.project_name}-${var.environment}-private-rt"
   })
 }
 
 resource "aws_route" "private_nat" {
-  for_each = local.availability_zones
-
-  route_table_id         = aws_route_table.private[each.key].id
+  route_table_id         = aws_route_table.private.id
   destination_cidr_block = "0.0.0.0/0"
-
-  nat_gateway_id = aws_nat_gateway.this[
-    var.single_nat_gateway ? 0 : each.value
-  ].id
+  nat_gateway_id         = aws_nat_gateway.this[0].id
 }
 
 resource "aws_route_table_association" "private" {
   for_each = local.availability_zones
 
   subnet_id      = aws_subnet.private[each.key].id
-  route_table_id = aws_route_table.private[each.key].id
+  route_table_id = aws_route_table.private.id
 }
