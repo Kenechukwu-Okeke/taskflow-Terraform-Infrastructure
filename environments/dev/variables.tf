@@ -56,3 +56,68 @@ variable "single_nat_gateway" {
   type        = bool
   default     = true
 }
+
+
+
+// Varibales for EKS module
+
+
+variable "eks_cluster_name" {
+  description = "Name of the EKS cluster"
+  type        = string
+  default     = "Taskflow-cluster"
+}
+
+variable "eks_kubernetes_version" {
+  description = "Kubernetes version for the EKS cluster"
+  type        = string
+  default     = "1.37"
+}
+
+variable "eks_public_access_cidrs" {
+  description = "CIDR blocks allowed to access the public EKS endpoint"
+  type        = list(string)
+  default     = ["0.0.0.0/0"]
+}
+
+variable "eks_node_group_name" {
+  description = "Name of the EKS managed node group"
+  type        = string
+  default     = "taskflow-node-group"
+}
+
+variable "eks_node_instance_types" {
+  description = "EC2 instance types for EKS worker nodes"
+  type        = list(string)
+  default     = ["t3.medium"]
+}
+
+variable "eks_node_capacity_type" {
+  description = "Capacity type for EKS worker nodes"
+  type        = string
+  default     = "SPOT"
+}
+
+variable "eks_node_disk_size" {
+  description = "Worker node root volume size in GiB"
+  type        = number
+  default     = 20
+}
+
+variable "eks_node_desired_size" {
+  description = "Desired number of worker nodes"
+  type        = number
+  default     = 2
+}
+
+variable "eks_node_min_size" {
+  description = "Minimum number of worker nodes"
+  type        = number
+  default     = 2
+}
+
+variable "eks_node_max_size" {
+  description = "Maximum number of worker nodes"
+  type        = number
+  default     = 3
+}
