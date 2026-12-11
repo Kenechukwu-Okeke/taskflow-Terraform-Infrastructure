@@ -58,3 +58,8 @@ variable "node_max_size" {
   description = "Maximum number of worker nodes"
   type        = number
 }
+
+variable "private_subnet_ids" {
+  description = "Private subnet IDs for the EKS cluster and worker nodes"
+  type        = list(string)
+}
