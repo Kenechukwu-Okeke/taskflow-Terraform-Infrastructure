@@ -63,3 +63,13 @@ variable "private_subnet_ids" {
   description = "Private subnet IDs for the EKS cluster and worker nodes"
   type        = list(string)
 }
+
+variable "endpoint_public_access" {
+  description = "Whether the EKS public API endpoint is enabled"
+  type        = bool
+}
+
+variable "endpoint_private_access" {
+  description = "Whether the EKS private API endpoint is enabled"
+  type        = bool
+}

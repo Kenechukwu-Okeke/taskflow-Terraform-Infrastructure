@@ -121,3 +121,15 @@ variable "eks_node_max_size" {
   type        = number
   default     = 3
 }
+
+variable "eks_endpoint_private_access" {
+  description = "Enable private EKS API endpoint"
+  type        = bool
+  default     = true
+}
+
+variable "eks_endpoint_public_access" {
+  description = "Enable public EKS API endpoint"
+  type        = bool
+  default     = true
+}

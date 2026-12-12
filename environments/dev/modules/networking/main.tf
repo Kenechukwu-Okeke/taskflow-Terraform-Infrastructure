@@ -158,23 +158,3 @@ resource "aws_route_table_association" "private" {
   route_table_id = aws_route_table.private.id
 }
 
-module "eks" {
-  source = "./modules/eks"
-
-  project_name = var.project_name
-  environment  = var.environment
-
-  cluster_name       = var.eks_cluster_name
-  kubernetes_version = var.eks_kubernetes_version
-  public_access_cidrs = var.eks_public_access_cidrs
-
-  node_group_name     = var.eks_node_group_name
-  node_instance_types = var.eks_node_instance_types
-  node_capacity_type  = var.eks_node_capacity_type
-  node_disk_size      = var.eks_node_disk_size
-  node_desired_size   = var.eks_node_desired_size
-  node_min_size       = var.eks_node_min_size
-  node_max_size       = var.eks_node_max_size
-
-  private_subnet_ids = module.networking.private_subnet_ids
-}
