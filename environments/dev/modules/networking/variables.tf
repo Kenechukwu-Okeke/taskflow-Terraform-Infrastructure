@@ -43,8 +43,3 @@ variable "private_subnet_cidrs" {
     error_message = "Exactly two private subnet CIDR blocks must be provided."
   }
 }
-
-variable "single_nat_gateway" {
-  description = "Whether to use one shared NAT Gateway"
-  type        = bool
-}

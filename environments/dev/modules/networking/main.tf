@@ -103,11 +103,10 @@ resource "aws_route_table_association" "public" {
 # --------------------------------------------------
 
 resource "aws_eip" "nat" {
-  count  = var.single_nat_gateway ? 1 : length(var.availability_zones)
   domain = "vpc"
 
   tags = merge(local.common_tags, {
-    Name = "${var.project_name}-${var.environment}-nat-eip-${count.index + 1}"
+    Name = "${var.project_name}-${var.environment}-nat-eip"
   })
 }
 
@@ -116,15 +115,11 @@ resource "aws_eip" "nat" {
 # --------------------------------------------------
 
 resource "aws_nat_gateway" "this" {
-  count = var.single_nat_gateway ? 1 : length(var.availability_zones)
-
-  allocation_id = aws_eip.nat[count.index].id
-  subnet_id = aws_subnet.public[
-    var.availability_zones[count.index]
-  ].id
+  allocation_id = aws_eip.nat.id
+  subnet_id     = aws_subnet.public[var.availability_zones[0]].id
 
   tags = merge(local.common_tags, {
-    Name = "${var.project_name}-${var.environment}-nat-${count.index + 1}"
+    Name = "${var.project_name}-${var.environment}-nat"
   })
 
   depends_on = [

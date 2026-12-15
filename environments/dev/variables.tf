@@ -51,11 +51,6 @@ variable "private_subnet_cidrs" {
   }
 }
 
-variable "single_nat_gateway" {
-  description = "Whether to use one shared NAT Gateway"
-  type        = bool
-  default     = true
-}
 
 
 
