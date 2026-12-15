@@ -34,12 +34,12 @@ output "internet_gateway_id" {
   value       = aws_internet_gateway.this.id
 }
 
-output "nat_gateway_ids" {
+output "nat_gateway_id" {
   description = "IDs of the NAT Gateways"
-  value       = aws_nat_gateway.this[*].id
+  value       = aws_nat_gateway.this.id
 }
 
-output "nat_gateway_public_ips" {
+output "nat_gateway_public_ip" {
   description = "Public Elastic IP addresses assigned to NAT Gateways"
-  value       = aws_eip.nat[*].public_ip
+  value       = aws_eip.nat.public_ip
 }

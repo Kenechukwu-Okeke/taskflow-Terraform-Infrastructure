@@ -13,9 +13,9 @@ output "private_subnet_ids" {
   value       = module.networking.private_subnet_ids
 }
 
-output "nat_gateway_public_ips" {
-  description = "NAT egress IPs, to allowlist in MongoDB Atlas"
-  value       = module.networking.nat_gateway_public_ips
+output "nat_gateway_public_ip" {
+  description = "NAT egress IP, to allowlist in MongoDB Atlas"
+  value       = module.networking.nat_gateway_public_ip
 }
 
 output "eks_cluster_name" {
