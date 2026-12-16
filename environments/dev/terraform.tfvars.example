@@ -1,0 +1,3 @@
+eks_public_access_cidrs = [
+  "Your current IP address (Can be gotten using curl -s https://checkip.amazonaws.com) "
+]
