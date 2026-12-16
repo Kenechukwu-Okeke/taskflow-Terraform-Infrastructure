@@ -12,8 +12,9 @@ module "networking" {
 module "eks" {
   source = "./modules/eks"
 
-  project_name = var.project_name
-  environment  = var.environment
+  project_name               = var.project_name
+  environment                = var.environment
+  cluster_log_retention_days = var.eks_cluster_log_retention_days
 
   cluster_name       = var.eks_cluster_name
   kubernetes_version = var.eks_kubernetes_version

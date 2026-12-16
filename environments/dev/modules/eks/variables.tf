@@ -73,3 +73,8 @@ variable "endpoint_private_access" {
   description = "Whether the EKS private API endpoint is enabled"
   type        = bool
 }
+
+variable "cluster_log_retention_days" {
+  description = "Days to keep EKS control-plane logs in CloudWatch"
+  type        = number
+}

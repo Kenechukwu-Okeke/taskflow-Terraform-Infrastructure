@@ -70,9 +70,16 @@ variable "eks_kubernetes_version" {
 }
 
 variable "eks_public_access_cidrs" {
-  description = "CIDR blocks allowed to access the public EKS endpoint"
+  description = "CIDR blocks allowed to reach the public EKS API endpoint (set in terraform.tfvars)"
   type        = list(string)
-  default     = ["0.0.0.0/0"]
+
+  validation {
+    condition = length(var.eks_public_access_cidrs) > 0 && alltrue([
+      for cidr in var.eks_public_access_cidrs :
+      can(cidrhost(cidr, 0)) && cidr != "0.0.0.0/0"
+    ])
+    error_message = "Provide at least one valid CIDR, and do not use 0.0.0.0/0."
+  }
 }
 
 variable "eks_node_group_name" {
@@ -84,7 +91,7 @@ variable "eks_node_group_name" {
 variable "eks_node_instance_types" {
   description = "EC2 instance types for EKS worker nodes"
   type        = list(string)
-  default     = ["t3.medium"]
+  default     = ["t3.medium", "t3a.medium"]
 }
 
 variable "eks_node_capacity_type" {
@@ -102,19 +109,19 @@ variable "eks_node_disk_size" {
 variable "eks_node_desired_size" {
   description = "Desired number of worker nodes"
   type        = number
-  default     = 2
+  default     = 3
 }
 
 variable "eks_node_min_size" {
   description = "Minimum number of worker nodes"
   type        = number
-  default     = 2
+  default     = 3
 }
 
 variable "eks_node_max_size" {
   description = "Maximum number of worker nodes"
   type        = number
-  default     = 3
+  default     = 4
 }
 
 variable "eks_endpoint_private_access" {
@@ -127,4 +134,10 @@ variable "eks_endpoint_public_access" {
   description = "Enable public EKS API endpoint"
   type        = bool
   default     = true
+}
+
+variable "eks_cluster_log_retention_days" {
+  description = "Days to keep EKS control-plane logs in CloudWatch"
+  type        = number
+  default     = 7
 }
