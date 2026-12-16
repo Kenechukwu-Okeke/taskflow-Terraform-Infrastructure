@@ -7,7 +7,7 @@ module "networking" {
   availability_zones   = var.availability_zones
   public_subnet_cidrs  = var.public_subnet_cidrs
   private_subnet_cidrs = var.private_subnet_cidrs
-  }
+}
 
 module "eks" {
   source = "./modules/eks"
