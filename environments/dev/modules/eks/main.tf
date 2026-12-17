@@ -142,7 +142,6 @@ resource "aws_eks_node_group" "this" {
     aws_iam_role_policy_attachment.eks_worker_node_policy,
     aws_iam_role_policy_attachment.ecr_pull_only_policy,
     aws_iam_role_policy_attachment.eks_cluster_policy,
-    aws_cloudwatch_log_group.eks_cluster,
     aws_eks_addon.vpc_cni,
     aws_eks_addon.kube_proxy,
     aws_eks_addon.pod_identity_agent,

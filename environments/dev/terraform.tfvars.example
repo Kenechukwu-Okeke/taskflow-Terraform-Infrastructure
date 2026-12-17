@@ -1,7 +1,3 @@
-eks_public_access_cidrs = [
-  "Your current IP address (Can be gotten using curl -s https://checkip.amazonaws.com) ",
-  "102.89.23.10/32", (for example)
-]
-
-
-// You can also use commas to add multiple ip addresses
+# Copy to terraform.tfvars and fill in. terraform.tfvars is gitignored.
+# Your public IP: curl -s https://checkip.amazonaws.com
+eks_public_access_cidrs = ["203.0.113.10/32"]
